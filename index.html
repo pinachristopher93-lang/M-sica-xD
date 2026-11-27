@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+<audio id="a" src="audio.mp3" loop autoplay></audio>
+<script>
+const a = document.getElementById('a');
+a.play().catch(() => {
+  ['click', 'touchstart', 'keydown'].forEach(e =>
+    addEventListener(e, () => a.play(), { once: true }));
+});
+</script>
+</body>
+</html>
